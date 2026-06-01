@@ -27,17 +27,14 @@ SPAM_TEXT = """Мастерская "**DrawnUp"
 Время ожидания *10-15 *минут
 *Автоматическая *мастерская
 
-На основе 500 отзывов будет проведён конкурс на лучший отзыв , победитель которого получит ценный приз — **артефакт. Чем больше положительных отзывов, тем выше шанс на победу
-
+На основе 500 отзывов будет проведён конкурс на лучший отзыв , победитель которого получит ценный приз — **артефакт.
 
 Продам фон профиля
 
-**Редкость: Аркана (максимальная)
-**Стоимость: 90кк
-**Название: экран смерти
+Редкость: Аркана (максимальная)
+Стоимость: 90кк
+Название: экран смерти
 Писать в лс (торг/обмен уместен)
-
-Для просмотра фона — посмотрите мой такк
 """
 
 # ====== АВТО НАЖАТИЕ КНОПОК ======
@@ -80,6 +77,7 @@ async def handler(event):
     except Exception as e:
         print("❌ ошибка handler:", e)
 
+
 # ====== ОСНОВНОЙ ЦИКЛ ======
 
 async def bot_loop():
@@ -100,6 +98,7 @@ async def bot_loop():
 
         await asyncio.sleep(54000)
 
+
 # ====== ТКАРТОЧКА ======
 
 async def card_loop():
@@ -112,6 +111,7 @@ async def card_loop():
             print("❌ ошибка ткарточка:", e)
 
         await asyncio.sleep(7200)
+
 
 # ====== ПОЧИНКА ======
 
@@ -128,37 +128,39 @@ async def repair_loop():
 
         await asyncio.sleep(3600)
 
+
 # ====== РАССЫЛКА ======
 
 async def spam_loop():
     while True:
-        for chat in SPAM_CHATS:
-            try:
-                await client.send_file(
-                    chat,
-                    "download/photo.jpg",
-                    caption=SPAM_TEXT,
-                    parse_mode="md"
-                )
+        try:
+            for chat in SPAM_CHATS:
+                try:
+                    await client.send_file(
+                        chat,
+                        "download/photo.jpg",
+                        caption=SPAM_TEXT,
+                        parse_mode="md"
+                    )
 
-                print(f"📢 отправлено в {chat}")
-                await asyncio.sleep(10)
+                    print(f"📢 отправлено в {chat}")
+                    await asyncio.sleep(10)
 
-            except Exception as e:
-                print(f"❌ ошибка рассылки {chat}:", e)
-                continue  # важно — идём дальше
-try:
+                except Exception as e:
+                    print(f"❌ ошибка рассылки {chat}:", e)
+
             delay = random.randint(1260, 3600)
             print(f"⏳ ждём {delay // 60} минут")
             await asyncio.sleep(delay)
 
         except Exception as e:
-            print("❌ ошибка задержки:", e)
+            print("❌ ошибка spam_loop:", e)
+
 
 # ====== MAIN ======
 
 async def main():
-    while True:  # 🔥 защита от падения всего скрипта
+    while True:
         try:
             print("🚀 запуск")
 
@@ -193,6 +195,7 @@ async def main():
             print("🔥 КРИТИЧЕСКАЯ ОШИБКА:", e)
             print("♻️ перезапуск через 10 секунд...")
             await asyncio.sleep(10)
+
 
 # ====== ЗАПУСК ======
 
